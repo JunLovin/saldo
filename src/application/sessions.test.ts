@@ -1,6 +1,6 @@
 import { MIN, setup } from '../../test/harness';
 
-import { freeTimeUseCases } from './freeTime';
+import { BALANCE_ZERO_NOTIFICATION, freeTimeUseCases } from './freeTime';
 import { sessionUseCases } from './sessions';
 import { summaryUseCases } from './summary';
 
@@ -82,6 +82,25 @@ describe('session use cases', () => {
 });
 
 describe('free time use cases', () => {
+  it('schedules a notification for when the balance hits zero and cancels it on stop', async () => {
+    const { deps, advance, scheduled } = await setup();
+    const sessions = sessionUseCases(deps);
+    const free = freeTimeUseCases(deps);
+    await sessions.start(3);
+    advance(30 * MIN);
+    await sessions.finish();
+    await free.start();
+    expect(scheduled.get(BALANCE_ZERO_NOTIFICATION)).toBe(deps.clock.now() + 20 * MIN);
+    await free.stop();
+    expect(scheduled.size).toBe(0);
+  });
+
+  it('does not schedule anything without a positive balance', async () => {
+    const { deps, scheduled } = await setup();
+    await freeTimeUseCases(deps).start();
+    expect(scheduled.size).toBe(0);
+  });
+
   it('spends from the balance and can go negative', async () => {
     const { deps, advance } = await setup();
     const sessions = sessionUseCases(deps);

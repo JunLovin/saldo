@@ -56,4 +56,10 @@ export type Repositories = {
   settings: SettingsRepository;
 };
 
-export type Deps = { repos: Repositories; clock: Clock };
+export type Notifier = {
+  requestPermission(): Promise<boolean>;
+  scheduleAt(id: string, at: number, title: string, body: string): Promise<void>;
+  cancel(id: string): Promise<void>;
+};
+
+export type Deps = { repos: Repositories; clock: Clock; notifier: Notifier };
