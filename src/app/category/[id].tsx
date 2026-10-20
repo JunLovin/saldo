@@ -7,6 +7,7 @@ import { Button } from '@/ui/Button';
 import { Card, Row } from '@/ui/Card';
 import { Field } from '@/ui/Field';
 import { Screen } from '@/ui/Screen';
+import { Chips } from '@/ui/Chips';
 import { Segmented } from '@/ui/Segmented';
 import { run, useStore } from '@/ui/store';
 import { Text } from '@/ui/Text';
@@ -75,7 +76,7 @@ export default function CategoryScreen() {
         <Text variant="caption" muted>
           Cuenta para la racha de
         </Text>
-        <Segmented options={HABITS} value={habit} onChange={setHabit} />
+        <Chips options={HABITS} value={habit} onChange={setHabit} />
       </Card>
       <Button title="Guardar" onPress={save} />
       {existing && <Button title="Archivar" variant="danger" onPress={archive} />}

@@ -57,6 +57,12 @@ export const MIGRATIONS: string[] = [
     ('Ejercicio', 'exercise', 'fixed', 20, NULL, 20, 2),
     ('Lectura', 'reading', 'fixed', 10, NULL, 10, 3);
   `,
+  `
+  INSERT INTO activities (title, category_id, sort) VALUES
+    ('Salir a caminar', (SELECT id FROM categories WHERE habit = 'exercise' ORDER BY sort LIMIT 1), 0),
+    ('Avanzar el proyecto 25 min', (SELECT id FROM categories WHERE habit = 'project' ORDER BY sort LIMIT 1), 1),
+    ('Leer un capítulo', (SELECT id FROM categories WHERE habit = 'reading' ORDER BY sort LIMIT 1), 2);
+  `,
 ];
 
 export async function migrate(db: SqlDriver, migrations = MIGRATIONS): Promise<number> {

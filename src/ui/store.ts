@@ -2,6 +2,7 @@ import { Alert } from 'react-native';
 import { create } from 'zustand';
 
 import type { Today } from '@/application/summary';
+import type { Category } from '@/domain/types';
 import { type App, getApp } from '@/container';
 
 import { errorMessage } from './errors';
@@ -12,6 +13,13 @@ export const useStore = create<State>((set) => ({
   today: null,
   refresh: async () => set({ today: await (await getApp()).summary.today() }),
 }));
+
+const NO_CATEGORIES: Category[] = [];
+
+export function useActiveCategories(): Category[] {
+  const all = useStore((s) => s.today?.categories ?? NO_CATEGORIES);
+  return all.filter((c) => !c.archived);
+}
 
 export async function run<T>(action: (app: App) => Promise<T>): Promise<T | undefined> {
   try {
