@@ -3,6 +3,7 @@ import { openExpoDriver } from '@/adapters/sqlite/expoDriver';
 import { migrate } from '@/adapters/sqlite/migrations';
 import { sqliteRepositories } from '@/adapters/sqlite/repositories';
 import { categoryUseCases } from '@/application/categories';
+import { eveningUseCases } from '@/application/evening';
 import { freeTimeUseCases } from '@/application/freeTime';
 import type { Deps } from '@/application/ports';
 import { sessionUseCases } from '@/application/sessions';
@@ -10,6 +11,7 @@ import { summaryUseCases } from '@/application/summary';
 
 const build = (deps: Deps) => ({
   categories: categoryUseCases(deps),
+  evening: eveningUseCases(deps),
   sessions: sessionUseCases(deps),
   freeTime: freeTimeUseCases(deps),
   summary: summaryUseCases(deps),

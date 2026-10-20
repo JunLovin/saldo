@@ -8,6 +8,7 @@ const messages: Record<string, string> = {
   category_not_found: 'Esa categoría ya no existe.',
   category_in_use: 'No puedes archivar la categoría de la sesión en curso.',
   invalid_name: 'Escribe un nombre.',
+  activity_not_found: 'Esa actividad ya no existe.',
   invalid_rule: 'Revisa los números de la regla: deben ser enteros y "cada" mayor que 0.',
   timer_ended: 'Ese timer ya terminó.',
 };
