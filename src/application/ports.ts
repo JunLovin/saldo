@@ -1,4 +1,4 @@
-import type { Activity, Category, CheckIn, FreeTime, Session } from '@/domain/types';
+import type { Activity, Category, CheckIn, FreeTime, Habit, Session } from '@/domain/types';
 
 export type Clock = { now(): number };
 
@@ -66,4 +66,15 @@ export type Notifier = {
   cancel(id: string): Promise<void>;
 };
 
-export type Deps = { repos: Repositories; clock: Clock; notifier: Notifier };
+export type WidgetSnapshot = {
+  balanceMs: number;
+  freeTimeRunning: boolean;
+  productiveMin: number;
+  streak: { habit: Habit; days: number } | null;
+  asOf: number;
+  validUntil: number;
+};
+
+export type WidgetPublisher = { publish(snapshot: WidgetSnapshot): Promise<void> };
+
+export type Deps = { repos: Repositories; clock: Clock; notifier: Notifier; widget: WidgetPublisher };

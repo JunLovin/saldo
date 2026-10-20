@@ -1,6 +1,6 @@
 import { migrate } from '@/adapters/sqlite/migrations';
 import { sqliteRepositories } from '@/adapters/sqlite/repositories';
-import type { Deps, Notifier } from '@/application/ports';
+import type { Deps, Notifier, WidgetSnapshot } from '@/application/ports';
 
 import { openNodeDriver } from './nodeDriver';
 
@@ -28,12 +28,19 @@ export async function setup(start = new Date(2026, 9, 20, 18, 0).getTime()) {
       daily.delete(id);
     },
   };
-  const deps: Deps = { repos: sqliteRepositories(db, clock.now), clock, notifier };
+  const published: WidgetSnapshot[] = [];
+  const widget = {
+    publish: async (snapshot: WidgetSnapshot) => {
+      published.push(snapshot);
+    },
+  };
+  const deps: Deps = { repos: sqliteRepositories(db, clock.now), clock, notifier, widget };
   return {
     db,
     deps,
     scheduled,
     daily,
+    published,
     permission,
     advance: (ms: number) => {
       now += ms;

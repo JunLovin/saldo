@@ -36,9 +36,10 @@ describe('balance', () => {
     expect(balanceMinutes(t.balanceMs)).toBe(-25);
   });
 
-  it('rounds partial minutes toward zero for display', () => {
+  it('floors partial minutes so any overspend shows as negative', () => {
     expect(balanceMinutes(90_000)).toBe(1);
     expect(balanceMinutes(-90_000)).toBe(-2);
     expect(balanceMinutes(0)).toBe(0);
+    expect(balanceMinutes(-1_000)).toBe(-1);
   });
 });
