@@ -43,3 +43,17 @@ export function toMinutes(ms: number): number {
 export function weekday(key: string): number {
   return parse(key).getDay();
 }
+
+export type TimeOfDay = { hour: number; minute: number };
+
+export function parseTimeOfDay(text: string): TimeOfDay | null {
+  const match = /^(\d{1,2}):(\d{2})$/.exec(text.trim());
+  if (!match) return null;
+  const hour = Number(match[1]);
+  const minute = Number(match[2]);
+  return hour < 24 && minute < 60 ? { hour, minute } : null;
+}
+
+export function formatTimeOfDay({ hour, minute }: TimeOfDay): string {
+  return `${pad(hour)}:${pad(minute)}`;
+}

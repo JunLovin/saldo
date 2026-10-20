@@ -15,10 +15,12 @@ import { run, useStore } from '@/ui/store';
 import { Text } from '@/ui/Text';
 import { useTheme } from '@/ui/theme';
 import { useNow } from '@/ui/useNow';
+import { YesNo } from '@/ui/YesNo';
 
 export default function TodayScreen() {
   const colors = useTheme();
   const today = useStore((s) => s.today);
+  const checkIn = useStore((s) => s.checkIn);
   const refresh = useStore((s) => s.refresh);
   const session = today?.openSession ?? null;
   const freeTime = today?.openFreeTime ?? null;
@@ -38,6 +40,7 @@ export default function TodayScreen() {
   if (!today) return <Screen title="Hoy" />;
 
   const totals = today.totalsAt(now);
+  const sleepPending = checkIn?.yesterday.sleptOnTime === null && new Date(now).getHours() < 12;
   const balance = balanceMinutes(totals.balanceMs);
   const category = session && today.categories.find((c) => c.id === session.categoryId);
   const elapsed = session ? elapsedMs(session, now) : 0;
@@ -76,7 +79,14 @@ export default function TodayScreen() {
   };
 
   return (
-    <Screen title="Hoy" action={{ label: 'Reglas', onPress: () => router.push('/categories') }}>
+    <Screen title="Hoy" action={{ label: 'Ajustes', onPress: () => router.push('/settings') }}>
+      {sleepPending && (
+        <Card>
+          <Text>Anoche, ¿te dormiste a tiempo?</Text>
+          <YesNo value={null} onChange={(sleptOnTime) => sleptOnTime !== null && run((app) => app.checkIns.save(checkIn!.yesterday.dayKey, { sleptOnTime }))} />
+        </Card>
+      )}
+
       <Card>
         <Text variant="caption" muted>
           {freeTime && totals.balanceMs >= 0 ? 'Te queda' : 'Saldo de hoy'}

@@ -12,13 +12,20 @@ export async function setup(start = new Date(2026, 9, 20, 18, 0).getTime()) {
   await migrate(db);
   const clock = { now: () => now };
   const scheduled = new Map<string, number>();
+  const daily = new Map<string, { hour: number; minute: number; url?: string }>();
+  const permission = { allowed: true };
   const notifier: Notifier = {
-    requestPermission: async () => true,
+    isAllowed: async () => permission.allowed,
+    requestPermission: async () => permission.allowed,
     scheduleAt: async (id, at) => {
       scheduled.set(id, at);
     },
+    scheduleDaily: async (id, hour, minute, content) => {
+      daily.set(id, { hour, minute, url: content.url });
+    },
     cancel: async (id) => {
       scheduled.delete(id);
+      daily.delete(id);
     },
   };
   const deps: Deps = { repos: sqliteRepositories(db, clock.now), clock, notifier };
@@ -26,6 +33,8 @@ export async function setup(start = new Date(2026, 9, 20, 18, 0).getTime()) {
     db,
     deps,
     scheduled,
+    daily,
+    permission,
     advance: (ms: number) => {
       now += ms;
     },

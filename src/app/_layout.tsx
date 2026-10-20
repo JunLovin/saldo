@@ -1,9 +1,10 @@
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import { DarkTheme, DefaultTheme, router, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 import { AppState } from 'react-native';
 
-import { useStore } from '@/ui/store';
+import { useNotificationUrl } from '@/container';
+import { run, useStore } from '@/ui/store';
 import { useIsDark, useTheme } from '@/ui/theme';
 
 export default function RootLayout() {
@@ -11,9 +12,12 @@ export default function RootLayout() {
   const colors = useTheme();
   const base = isDark ? DarkTheme : DefaultTheme;
 
+  useNotificationUrl(useCallback((url: string) => router.push(url.replace('saldo://', '/') as never), []));
+
   useEffect(() => {
     const { refresh } = useStore.getState();
     refresh();
+    run((app) => app.checkIns.ensureReminder());
     const sub = AppState.addEventListener('change', (state) => state === 'active' && refresh());
     return () => sub.remove();
   }, []);
@@ -25,6 +29,8 @@ export default function RootLayout() {
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="session/new" options={{ presentation: 'modal' }} />
         <Stack.Screen name="reward" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="checkin" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="settings" />
         <Stack.Screen name="categories" />
         <Stack.Screen name="category/[id]" options={{ presentation: 'modal' }} />
       </Stack>

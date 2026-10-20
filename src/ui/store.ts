@@ -1,17 +1,23 @@
 import { Alert } from 'react-native';
 import { create } from 'zustand';
 
+import type { CheckInState } from '@/application/checkIns';
 import type { Today } from '@/application/summary';
 import type { Category } from '@/domain/types';
 import { type App, getApp } from '@/container';
 
 import { errorMessage } from './errors';
 
-type State = { today: Today | null; refresh(): Promise<void> };
+type State = { today: Today | null; checkIn: CheckInState | null; refresh(): Promise<void> };
 
 export const useStore = create<State>((set) => ({
   today: null,
-  refresh: async () => set({ today: await (await getApp()).summary.today() }),
+  checkIn: null,
+  refresh: async () => {
+    const app = await getApp();
+    const [today, checkIn] = await Promise.all([app.summary.today(), app.checkIns.state()]);
+    set({ today, checkIn });
+  },
 }));
 
 const NO_CATEGORIES: Category[] = [];
