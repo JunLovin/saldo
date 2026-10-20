@@ -22,5 +22,5 @@ export function dayTotals(sessions: Session[], freeTimes: FreeTime[], now: numbe
 }
 
 export function balanceMinutes(balanceMs: number): number {
-  return balanceMs >= 0 ? Math.floor(balanceMs / MINUTE_MS) : -Math.ceil(-balanceMs / MINUTE_MS);
+  return Math.floor(balanceMs / MINUTE_MS);
 }

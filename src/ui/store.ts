@@ -17,6 +17,7 @@ export const useStore = create<State>((set) => ({
     const app = await getApp();
     const [today, checkIn] = await Promise.all([app.summary.today(), app.checkIns.state()]);
     set({ today, checkIn });
+    app.widget.sync().catch(() => {});
   },
 }));
 

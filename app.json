@@ -11,7 +11,12 @@
       "icon": "./assets/expo.icon",
       "bundleIdentifier": "com.junlovin.saldo",
       "appleTeamId": "QT25L8386R",
-      "supportsTablet": false
+      "supportsTablet": false,
+      "entitlements": {
+        "com.apple.security.application-groups": [
+          "group.com.junlovin.saldo"
+        ]
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -39,7 +44,8 @@
         {
           "enableRemoteNotifications": false
         }
-      ]
+      ],
+      "@bacons/apple-targets"
     ],
     "experiments": {
       "typedRoutes": true,

@@ -2,6 +2,7 @@ import { expoNotifier } from '@/adapters/notifications/expoNotifier';
 import { openExpoDriver } from '@/adapters/sqlite/expoDriver';
 import { migrate } from '@/adapters/sqlite/migrations';
 import { sqliteRepositories } from '@/adapters/sqlite/repositories';
+import { createWidgetPublisher } from '@/adapters/widget/widgetPublisher';
 import { categoryUseCases } from '@/application/categories';
 import { checkInUseCases } from '@/application/checkIns';
 import { eveningUseCases } from '@/application/evening';
@@ -10,6 +11,8 @@ import { historyUseCases } from '@/application/history';
 import type { Deps } from '@/application/ports';
 import { sessionUseCases } from '@/application/sessions';
 import { summaryUseCases } from '@/application/summary';
+import { widgetUseCases } from '@/application/widget';
+import { HABIT_LABEL } from '@/ui/habits';
 
 const build = (deps: Deps) => ({
   categories: categoryUseCases(deps),
@@ -19,6 +22,7 @@ const build = (deps: Deps) => ({
   freeTime: freeTimeUseCases(deps),
   history: historyUseCases(deps),
   summary: summaryUseCases(deps),
+  widget: widgetUseCases(deps),
 });
 
 export type App = ReturnType<typeof build>;
@@ -30,7 +34,7 @@ export function getApp(): Promise<App> {
     const db = await openExpoDriver('saldo.db');
     await migrate(db);
     const clock = { now: () => Date.now() };
-    return build({ repos: sqliteRepositories(db, clock.now), clock, notifier: expoNotifier });
+    return build({ repos: sqliteRepositories(db, clock.now), clock, notifier: expoNotifier, widget: createWidgetPublisher(HABIT_LABEL) });
   })();
   return instance;
 }
