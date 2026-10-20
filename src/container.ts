@@ -1,12 +1,15 @@
+import { expoNotifier } from '@/adapters/notifications/expoNotifier';
 import { openExpoDriver } from '@/adapters/sqlite/expoDriver';
 import { migrate } from '@/adapters/sqlite/migrations';
 import { sqliteRepositories } from '@/adapters/sqlite/repositories';
+import { categoryUseCases } from '@/application/categories';
 import { freeTimeUseCases } from '@/application/freeTime';
 import type { Deps } from '@/application/ports';
 import { sessionUseCases } from '@/application/sessions';
 import { summaryUseCases } from '@/application/summary';
 
 const build = (deps: Deps) => ({
+  categories: categoryUseCases(deps),
   sessions: sessionUseCases(deps),
   freeTime: freeTimeUseCases(deps),
   summary: summaryUseCases(deps),
@@ -21,7 +24,7 @@ export function getApp(): Promise<App> {
     const db = await openExpoDriver('saldo.db');
     await migrate(db);
     const clock = { now: () => Date.now() };
-    return build({ repos: sqliteRepositories(db, clock.now), clock });
+    return build({ repos: sqliteRepositories(db, clock.now), clock, notifier: expoNotifier });
   })();
   return instance;
 }
