@@ -46,7 +46,8 @@ describe('streaks', () => {
 
   it('picks the longest current streak as the top one', () => {
     const all = streaks('2026-10-20', [session(2, '2026-10-20', 30)], [reading, project], [checkIn('2026-10-19', true, true), checkIn('2026-10-20', true, true)]);
-    expect(topStreak(all)).toEqual({ habit: 'reading', days: 2 });
+    expect(topStreak(all)).toEqual({ habit: 'reading', days: 2, doneToday: true });
+    expect(all.find((s) => s.habit === 'exercise')).toEqual({ habit: 'exercise', days: 0, doneToday: false });
     expect(topStreak(streaks('2026-10-20', [], [], []))).toBeNull();
   });
 });

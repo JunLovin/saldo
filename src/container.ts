@@ -6,6 +6,7 @@ import { categoryUseCases } from '@/application/categories';
 import { checkInUseCases } from '@/application/checkIns';
 import { eveningUseCases } from '@/application/evening';
 import { freeTimeUseCases } from '@/application/freeTime';
+import { historyUseCases } from '@/application/history';
 import type { Deps } from '@/application/ports';
 import { sessionUseCases } from '@/application/sessions';
 import { summaryUseCases } from '@/application/summary';
@@ -16,6 +17,7 @@ const build = (deps: Deps) => ({
   evening: eveningUseCases(deps),
   sessions: sessionUseCases(deps),
   freeTime: freeTimeUseCases(deps),
+  history: historyUseCases(deps),
   summary: summaryUseCases(deps),
 });
 

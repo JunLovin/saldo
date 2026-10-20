@@ -30,10 +30,13 @@ export function currentStreak(days: Set<string>, today: string): number {
   return count;
 }
 
-export type Streak = { habit: Habit; days: number };
+export type Streak = { habit: Habit; days: number; doneToday: boolean };
 
 export function streaks(today: string, sessions: Session[], categories: Category[], checkIns: CheckIn[]): Streak[] {
-  return HABITS.map((habit) => ({ habit, days: currentStreak(habitDays(habit, sessions, categories, checkIns), today) }));
+  return HABITS.map((habit) => {
+    const days = habitDays(habit, sessions, categories, checkIns);
+    return { habit, days: currentStreak(days, today), doneToday: days.has(today) };
+  });
 }
 
 export function topStreak(all: Streak[]): Streak | null {
