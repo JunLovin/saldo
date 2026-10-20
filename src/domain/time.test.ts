@@ -1,4 +1,4 @@
-import { addDays, dayKey, dayRange, dayStart, nextDayStart, toMinutes } from './time';
+import { addDays, dayKey, dayRange, dayStart, formatTimeOfDay, nextDayStart, parseTimeOfDay, toMinutes } from './time';
 
 const at = (y: number, m: number, d: number, h = 0, min = 0) => new Date(y, m - 1, d, h, min).getTime();
 
@@ -28,5 +28,14 @@ describe('time', () => {
   it('floors minutes and clamps negatives', () => {
     expect(toMinutes(119_999)).toBe(1);
     expect(toMinutes(-5)).toBe(0);
+  });
+
+  it('parses and formats a time of day', () => {
+    expect(parseTimeOfDay(' 22:15 ')).toEqual({ hour: 22, minute: 15 });
+    expect(parseTimeOfDay('7:05')).toEqual({ hour: 7, minute: 5 });
+    expect(parseTimeOfDay('24:00')).toBeNull();
+    expect(parseTimeOfDay('22:60')).toBeNull();
+    expect(parseTimeOfDay('2215')).toBeNull();
+    expect(formatTimeOfDay({ hour: 7, minute: 5 })).toBe('07:05');
   });
 });

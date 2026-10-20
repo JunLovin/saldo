@@ -56,9 +56,13 @@ export type Repositories = {
   settings: SettingsRepository;
 };
 
+export type NotificationContent = { title: string; body: string; url?: string };
+
 export type Notifier = {
+  isAllowed(): Promise<boolean>;
   requestPermission(): Promise<boolean>;
-  scheduleAt(id: string, at: number, title: string, body: string): Promise<void>;
+  scheduleAt(id: string, at: number, content: NotificationContent): Promise<void>;
+  scheduleDaily(id: string, hour: number, minute: number, content: NotificationContent): Promise<void>;
   cancel(id: string): Promise<void>;
 };
 

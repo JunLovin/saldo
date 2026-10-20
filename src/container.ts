@@ -3,6 +3,7 @@ import { openExpoDriver } from '@/adapters/sqlite/expoDriver';
 import { migrate } from '@/adapters/sqlite/migrations';
 import { sqliteRepositories } from '@/adapters/sqlite/repositories';
 import { categoryUseCases } from '@/application/categories';
+import { checkInUseCases } from '@/application/checkIns';
 import { eveningUseCases } from '@/application/evening';
 import { freeTimeUseCases } from '@/application/freeTime';
 import type { Deps } from '@/application/ports';
@@ -11,6 +12,7 @@ import { summaryUseCases } from '@/application/summary';
 
 const build = (deps: Deps) => ({
   categories: categoryUseCases(deps),
+  checkIns: checkInUseCases(deps),
   evening: eveningUseCases(deps),
   sessions: sessionUseCases(deps),
   freeTime: freeTimeUseCases(deps),
@@ -30,3 +32,5 @@ export function getApp(): Promise<App> {
   })();
   return instance;
 }
+
+export { useNotificationUrl } from '@/adapters/notifications/expoNotifier';

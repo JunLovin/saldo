@@ -11,6 +11,9 @@ const messages: Record<string, string> = {
   activity_not_found: 'Esa actividad ya no existe.',
   invalid_rule: 'Revisa los números de la regla: deben ser enteros y "cada" mayor que 0.',
   timer_ended: 'Ese timer ya terminó.',
+  invalid_time: 'Usa el formato HH:MM, por ejemplo 22:15.',
+  invalid_rating: 'La calificación va de 1 a 5.',
+  check_in_closed: 'Ese día ya no se puede editar.',
 };
 
 export function errorMessage(e: unknown): string {

@@ -16,7 +16,7 @@ export function freeTimeUseCases({ repos, clock, notifier }: Deps) {
       const freeTime = await repos.freeTimes.insert({ dayKey: key, startedAt: now, endedAt: null });
       const { balanceMs } = dayTotals(await repos.sessions.inDays(key, key), await repos.freeTimes.inDays(key, key), now);
       if (balanceMs > 0 && (await notifier.requestPermission())) {
-        await notifier.scheduleAt(BALANCE_ZERO_NOTIFICATION, now + balanceMs, 'Saldo en 0', 'Se acabó el tiempo libre que ganaste hoy.');
+        await notifier.scheduleAt(BALANCE_ZERO_NOTIFICATION, now + balanceMs, { title: 'Saldo en 0', body: 'Se acabó el tiempo libre que ganaste hoy.' });
       }
       return freeTime;
     },
