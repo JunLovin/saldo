@@ -3,7 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect } from 'react';
 import { AppState } from 'react-native';
 
-import { useNotificationUrl } from '@/container';
+import { builtAt, useNotificationUrl } from '@/container';
 import { run, useStore } from '@/ui/store';
 import { useIsDark, useTheme } from '@/ui/theme';
 
@@ -17,7 +17,10 @@ export default function RootLayout() {
   useEffect(() => {
     const { refresh } = useStore.getState();
     refresh();
-    run((app) => app.checkIns.ensureReminder());
+    run(async (app) => {
+      await app.checkIns.ensureReminder();
+      if (builtAt) await app.signing.scheduleExpiryReminder(builtAt);
+    });
     const sub = AppState.addEventListener('change', (state) => state === 'active' && refresh());
     return () => sub.remove();
   }, []);

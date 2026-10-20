@@ -2,7 +2,8 @@ import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Linking } from 'react-native';
 
-import { getApp } from '@/container';
+import { signingExpiresAt } from '@/application/signing';
+import { builtAt, getApp } from '@/container';
 import { formatTimeOfDay } from '@/domain/time';
 import { Button } from '@/ui/Button';
 import { Card, Row } from '@/ui/Card';
@@ -48,6 +49,20 @@ export default function SettingsScreen() {
           </>
         )}
       </Card>
+      {builtAt && (
+        <Card>
+          <Text variant="caption" muted>
+            Instalación con Apple ID gratuito
+          </Text>
+          <Text>
+            Firma válida hasta aprox. el{' '}
+            {new Date(signingExpiresAt(builtAt)).toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' })}.
+          </Text>
+          <Text variant="caption" muted>
+            Te aviso un día antes. Para renovarla, vuelve a instalar desde Xcode; tus datos se conservan.
+          </Text>
+        </Card>
+      )}
       <Button title="Reglas de ganancia" variant="secondary" onPress={() => router.push('/categories')} />
       <Button title="Hacer el check-in ahora" variant="secondary" onPress={() => router.push('/checkin')} />
     </Screen>
