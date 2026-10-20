@@ -6,7 +6,7 @@ type Variant = 'display' | 'title' | 'body' | 'caption';
 
 export function Text({ variant = 'body', muted, style, ...props }: TextProps & { variant?: Variant; muted?: boolean }) {
   const colors = useTheme();
-  return <RNText {...props} style={[styles[variant], { color: muted ? colors.muted : colors.text }, style]} />;
+  return <RNText maxFontSizeMultiplier={variant === 'display' ? 1.4 : 2} {...props} style={[styles[variant], { color: muted ? colors.muted : colors.text }, style]} />;
 }
 
 const styles = StyleSheet.create({

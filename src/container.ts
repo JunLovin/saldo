@@ -1,3 +1,6 @@
+import Constants from 'expo-constants';
+import { Platform } from 'react-native';
+
 import { expoNotifier } from '@/adapters/notifications/expoNotifier';
 import { openExpoDriver } from '@/adapters/sqlite/expoDriver';
 import { migrate } from '@/adapters/sqlite/migrations';
@@ -10,6 +13,7 @@ import { freeTimeUseCases } from '@/application/freeTime';
 import { historyUseCases } from '@/application/history';
 import type { Deps } from '@/application/ports';
 import { sessionUseCases } from '@/application/sessions';
+import { signingUseCases } from '@/application/signing';
 import { summaryUseCases } from '@/application/summary';
 import { widgetUseCases } from '@/application/widget';
 import { HABIT_LABEL } from '@/ui/habits';
@@ -19,6 +23,7 @@ const build = (deps: Deps) => ({
   checkIns: checkInUseCases(deps),
   evening: eveningUseCases(deps),
   sessions: sessionUseCases(deps),
+  signing: signingUseCases(deps),
   freeTime: freeTimeUseCases(deps),
   history: historyUseCases(deps),
   summary: summaryUseCases(deps),
@@ -26,6 +31,8 @@ const build = (deps: Deps) => ({
 });
 
 export type App = ReturnType<typeof build>;
+
+export const builtAt: number | null = Platform.OS === 'ios' ? Number(Constants.expoConfig?.extra?.builtAt) || null : null;
 
 let instance: Promise<App> | null = null;
 
