@@ -95,6 +95,20 @@ Bundle IDs and App Group IDs are global across Apple, so if you are not the auth
 npx expo prebuild -p ios --clean
 ```
 
+**First install only:** Xcode has to register the app and widget IDs and the App Group in your Personal Team before anything can be signed. Open the project, then press **Run** once with your iPhone selected as the destination and the scheme's build configuration set to Release (**Product → Scheme → Edit Scheme → Run → Build Configuration**):
+
+```bash
+xed ios
+```
+
+Without this step, `npm run ios:release` fails with `No profiles for 'com.junlovin.saldo' were found`. The command-line equivalent is:
+
+```bash
+xcodebuild -workspace ios/Saldo.xcworkspace -scheme Saldo -configuration Release -destination "platform=iOS,name=<your iPhone name>" -allowProvisioningUpdates build
+```
+
+After that, and for every later reinstall:
+
 ```bash
 npm run ios:release
 ```
