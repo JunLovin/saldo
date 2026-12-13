@@ -10,7 +10,13 @@ Everything stays on the device: no backend, no accounts, no analytics, no networ
 
 ## Screenshots
 
-_Pending._
+<p align="center">
+  <img src=".github/assets/hoy.png" alt="Today: the free time balance, with minutes earned, spent and productive" width="220">
+  <img src=".github/assets/historial.png" alt="History: habit streaks and a chart of productive minutes over the last 7 days" width="220">
+  <img src=".github/assets/tarde.png" alt="Evening: the menu of short activities for an idle evening" width="220">
+</p>
+
+The screenshots use sample data.
 
 ## Features
 
